@@ -20,30 +20,30 @@ export default function Checkout() {
   const sub = lines.reduce((n, l) => n + l.product.price * l.qty, 0);
   const ship = sub === 0 || sub > 75 ? 0 : 6.99; const tax = sub * 0.08; const total = sub + ship + tax;
   if (order) return (
-    <main className="mx-auto max-w-lg px-5 py-24 text-center"><CheckCircle2 className="mx-auto h-14 w-14 text-accent" /><h1 className="mt-6 text-3xl font-bold">Thank you for your order</h1>
+    <main className="mx-auto max-w-lg px-4 py-16 text-center sm:px-5 sm:py-24"><CheckCircle2 className="mx-auto h-14 w-14 text-accent" /><h1 className="mt-6 text-3xl font-bold">Thank you for your order</h1>
       <p className="mt-3 text-muted-foreground">Order {order} is confirmed. A receipt would be emailed to you in a real store.</p><Button asChild className="mt-8"><Link href="/shop">Continue shopping</Link></Button></main>);
-  if (!lines.length) return <main className="mx-auto max-w-lg px-5 py-24 text-center"><p className="text-muted-foreground">Your cart is empty.</p><Button asChild className="mt-6"><Link href="/shop">Go to shop</Link></Button></main>;
+  if (!lines.length) return <main className="mx-auto max-w-lg px-4 py-16 text-center sm:px-5 sm:py-24"><p className="text-muted-foreground">Your cart is empty.</p><Button asChild className="mt-6"><Link href="/shop">Go to shop</Link></Button></main>;
   const submit = (e: React.FormEvent) => { e.preventDefault(); setOrder("#NR-" + Math.floor(100000 + Math.random() * 900000)); clear(); };
   return (
-    <main className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="text-4xl font-bold">Checkout</h1>
-      <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-12">
+      <h1 className="text-3xl font-bold sm:text-4xl">Checkout</h1>
+      <div className="mt-8 grid gap-8 sm:mt-10 lg:gap-12 lg:grid-cols-[1.2fr_1fr]">
         <form onSubmit={submit} className="space-y-4">
           <h2 className="text-lg font-semibold">Contact and shipping</h2>
           <Input required type="email" placeholder="Email" aria-label="Email" defaultValue={user.email ?? ""} />
-          <div className="grid grid-cols-2 gap-4"><Input required placeholder="First name" aria-label="First name" /><Input required placeholder="Last name" aria-label="Last name" /></div>
+          <div className="grid gap-4 sm:grid-cols-2"><Input required placeholder="First name" aria-label="First name" /><Input required placeholder="Last name" aria-label="Last name" /></div>
           <Input required placeholder="Address" aria-label="Address" />
-          <div className="grid grid-cols-3 gap-4"><Input required placeholder="City" aria-label="City" /><Input required placeholder="State" aria-label="State" /><Input required placeholder="ZIP" aria-label="ZIP" /></div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3"><Input required placeholder="City" aria-label="City" className="col-span-2 sm:col-span-1" /><Input required placeholder="State" aria-label="State" /><Input required placeholder="ZIP" aria-label="ZIP" /></div>
           <h2 className="pt-4 text-lg font-semibold">Payment</h2>
           <p className="rounded-md border bg-card p-3 text-sm text-muted-foreground">Demo only. No real payment is taken. Connect Stripe in test mode for a real flow.</p>
           <Button type="submit" size="lg" className="w-full">Place order · {money(total)}</Button>
         </form>
-        <aside className="h-fit rounded-lg border bg-card p-6">
+        <aside className="h-fit rounded-lg border bg-card p-4 sm:p-6">
           <h2 className="mb-4 text-lg font-semibold">Order summary</h2>
           <ul className="space-y-4">{lines.map(({ product: p, qty }) => (
             <li key={p.id} className="flex items-center gap-3 text-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt="" className="h-14 w-14 rounded bg-neutral-100 object-contain p-1" /><span className="line-clamp-2 flex-1">{p.title} × {qty}</span><span>{money(p.price * qty)}</span></li>))}</ul>
+              <img src={p.image} alt="" className="h-14 w-14 shrink-0 rounded bg-neutral-100 object-contain p-1" /><span className="line-clamp-2 min-w-0 flex-1">{p.title} × {qty}</span><span className="shrink-0">{money(p.price * qty)}</span></li>))}</ul>
           <dl className="mt-6 space-y-2 border-t pt-4 text-sm">
             <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd>{money(sub)}</dd></div>
             <div className="flex justify-between"><dt className="text-muted-foreground">Shipping</dt><dd>{ship ? money(ship) : "Free"}</dd></div>

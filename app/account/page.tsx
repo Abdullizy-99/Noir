@@ -17,13 +17,13 @@ export default function Account() {
   const saved = (products ?? []).filter((p) => wishlist.includes(p.id));
   const name = (user.user_metadata?.full_name as string) || user.email;
   return (
-    <main className="mx-auto max-w-7xl px-5 py-12">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-6">
-        <div><p className="text-sm text-muted-foreground">Signed in as</p><h1 className="text-2xl font-bold">{name}</h1><p className="text-sm text-muted-foreground">{user.email}</p></div>
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-5 sm:py-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-4 sm:p-6">
+        <div className="min-w-0"><p className="text-sm text-muted-foreground">Signed in as</p><h1 className="break-words text-2xl font-bold">{name}</h1><p className="break-all text-sm text-muted-foreground">{user.email}</p></div>
         <Button variant="outline" onClick={async () => { await signOut(); router.push("/"); }}><LogOut className="h-4 w-4" />Log out</Button>
       </div>
       <h2 className="mb-6 mt-12 text-2xl font-bold">Your wishlist</h2>
-      {saved.length ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{saved.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+      {saved.length ? <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">{saved.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         : <div className="rounded-lg border border-dashed py-16 text-center text-muted-foreground">Nothing saved yet. Tap the heart on any product.<div><Button asChild className="mt-5"><Link href="/shop">Browse products</Link></Button></div></div>}
     </main>
   );

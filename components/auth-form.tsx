@@ -49,8 +49,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   }
 
   if (confirmSent) return (
-    <div className="mx-auto max-w-md px-5 py-24 text-center"><MailCheck className="mx-auto h-12 w-12 text-accent" />
-      <h1 className="mt-5 text-2xl font-bold">Check your email</h1><p className="mt-2 text-muted-foreground">We sent a confirmation link to {v.email}. Click it, then <Link href={`/login${qs}`} className="underline">log in</Link>.</p></div>);
+    <div className="mx-auto max-w-md px-4 py-16 text-center sm:px-5 sm:py-24"><MailCheck className="mx-auto h-12 w-12 text-accent" />
+      <h1 className="mt-5 text-2xl font-bold">Check your email</h1><p className="mt-2 text-muted-foreground">We sent a confirmation link to <span className="break-all">{v.email}</span>. Click it, then <Link href={`/login${qs}`} className="underline">log in</Link>.</p></div>);
 
   const field = (k: keyof typeof v, label: string, type = "text", auto?: string) => (
     <div>
@@ -60,8 +60,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     </div>
   );
   return (
-    <main className="mx-auto max-w-md px-5 py-16">
-      <h1 className="text-3xl font-bold">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+    <main className="mx-auto max-w-md px-4 py-10 sm:px-5 sm:py-16">
+      <h1 className="text-2xl font-bold sm:text-3xl">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
       <p className="mt-2 text-muted-foreground">{mode === "login" ? "Log in to see your account and wishlist." : "Save products to your wishlist and check out faster."}</p>
       {next === "/checkout" && <p className="mt-6 rounded-md border bg-card p-3 text-sm text-muted-foreground">Please log in or create an account to continue to checkout. Your cart is saved.</p>}
       {!configured && <p className="mt-6 flex gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200"><AlertCircle className="h-4 w-4 shrink-0" />Supabase isn't configured. Add your keys to .env.local (see README).</p>}
